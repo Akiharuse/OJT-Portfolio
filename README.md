@@ -25,3 +25,12 @@ No build tools or dependencies are required.
 1. Download or clone this repository.
 2. Open `index.html` in your browser.
 
+
+
+## Live website
+
+https://akiharuse.github.io/OJT-Portfolio/
+
+## Project demonstration
+
+- **KalikaScan tutorial:** https://youtu.be/IeY4rr_2zDg
