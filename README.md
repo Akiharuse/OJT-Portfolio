@@ -29,7 +29,7 @@ No build tools or dependencies are required.
 
 ## Live website
 
-https://akiharuse.github.io/OJT-Portfolio/
+https://eddhill.github.io/OJT-Portfolio/
 
 ## Project demonstration
 
