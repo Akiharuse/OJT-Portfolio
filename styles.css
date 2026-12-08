@@ -188,3 +188,17 @@ body { font-size: 16px; }
   .skill-tags span, .project-tags span { font-size: 11px; }
   .tutorial-caption { font-size: 13px; }
 }
+
+
+/* Live GitHub repositories */
+.github-section { border-top: 1px solid var(--line); }
+.repo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:22px; }
+.repo-card { min-width:0; display:flex; flex-direction:column; padding:24px; border:1px solid var(--line); border-radius:14px; background:var(--panel); transition:transform .25s,border-color .25s; }
+.repo-card:hover { transform:translateY(-4px); border-color:var(--cyan); }
+.repo-card h3 { font:600 21px var(--display); margin:0 0 12px; overflow-wrap:anywhere; }
+.repo-card p { color:var(--muted); font-size:15px; margin:0 0 16px; overflow-wrap:anywhere; }
+.repo-card .repo-meta { font-size:13px; margin-top:auto; }
+.repo-card a { color:var(--cyan); font-size:15px; font-weight:700; align-self:flex-start; }
+.repo-card a:hover, .repo-profile-link:hover { text-decoration:underline; }
+#repo-status { color:var(--muted); font-size:15px; }
+.repo-profile-link { margin-top:24px; }

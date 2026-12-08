@@ -87,3 +87,49 @@ themeToggle?.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
   applyTheme(nextTheme, true);
 });
+
+
+// Fetch public GitHub repositories at runtime (no API token required).
+async function fetchRepositories() {
+  const list = document.getElementById("repo-list");
+  const status = document.getElementById("repo-status");
+  if (!list || !status) return;
+  try {
+    const repos = [];
+    let page = 1;
+    while (true) {
+      const response = await fetch(`https://api.github.com/users/EddHill/repos?type=owner&sort=updated&per_page=100&page=${page}`, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Unexpected GitHub response");
+      repos.push(...batch);
+      if (batch.length < 100) break;
+      page++;
+    }
+    list.replaceChildren();
+    for (const repo of repos) {
+      const card = document.createElement("article");
+      card.className = "repo-card";
+      const title = document.createElement("h3");
+      title.textContent = repo.name;
+      const description = document.createElement("p");
+      description.textContent = repo.description || "No description provided.";
+      const meta = document.createElement("p");
+      meta.className = "repo-meta";
+      meta.textContent = `${repo.language || "Language not specified"} · ★ ${repo.stargazers_count}`;
+      const link = document.createElement("a");
+      link.href = repo.html_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View repository ↗";
+      card.append(title, description, meta, link);
+      list.append(card);
+    }
+    status.textContent = repos.length ? `${repos.length} public ${repos.length === 1 ? "repository" : "repositories"}` : "No public repositories yet.";
+  } catch (error) {
+    status.textContent = "Unable to load repositories right now. You can still view them directly on GitHub.";
+  }
+}
+fetchRepositories();

@@ -34,3 +34,7 @@ https://eddhill.github.io/OJT-Portfolio/
 ## Project demonstration
 
 - **KalikaScan tutorial:** https://youtu.be/IeY4rr_2zDg
+
+
+## GitHub API
+The GitHub Repositories section fetches public repositories for EddHill at runtime using the unauthenticated GitHub REST API. If the API is unavailable or rate-limited, visitors can use the direct GitHub link.
