@@ -146,3 +146,45 @@
 .gym-art-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;width:145px;height:145px;border:1px solid rgba(101,230,210,.35);border-radius:50%;color:#eaf5ff;font:700 27px var(--display);letter-spacing:2px;box-shadow:0 0 50px rgba(101,230,210,.1)}
 .gym-art-mark span{color:var(--cyan);font-size:18px;letter-spacing:6px;margin-left:6px}
 @media(max-width:850px){.rfid-feature-row{grid-template-columns:1fr}}
+
+
+/* Readability pass: modestly increase small text throughout the portfolio */
+body { font-size: 16px; }
+.nav-link { font-size: 14px; }
+.nav-contact { font-size: 14px; }
+.eyebrow { font-size: 11px; }
+.hero-kicker { font-size: 13px; }
+.hero-role { font-size: 18px; }
+.hero-description { font-size: 16px; line-height: 1.8; }
+.button { font-size: 14px; }
+.hero-socials { font-size: 12px; }
+.profile-label, .profile-meta span, .panel-overline, .skill-label,
+.project-type, .art-index, .form-heading, .form-status, .form-note,
+.github-link small { font-size: 10px; }
+.profile-name { font-size: 18px; }
+.profile-caption { font-size: 12px; }
+.profile-meta strong { font-size: 12px; }
+.profile-footer { font-size: 11px; }
+.floating-chip { font-size: 11px; }
+.about-copy p { font-size: 15px; }
+.about-copy .lead { font-size: 20px; }
+.panel-heading h3 { font-size: 17px; }
+.skill-tags span, .project-tags span { font-size: 11px; }
+.skills-note { font-size: 12px; }
+.section-intro { font-size: 15px; }
+.project-content p { font-size: 15px; line-height: 1.75; }
+.project-demo-link { font-size: 16px; }
+.tutorial-caption { font-size: 13px; }
+.theme-toggle { font-size: 13px; }
+.contact-copy p, .contact-form label { font-size: 15px; }
+.contact-form input, .contact-form textarea { font-size: 15px; }
+.footer-inner { font-size: 13px; }
+
+@media (max-width: 620px) {
+  .nav-link, .nav-contact { font-size: 15px; }
+  .hero-description { font-size: 15px; }
+  .hero-socials { font-size: 12px; }
+  .about-copy p, .project-content p, .section-intro { font-size: 15px; }
+  .skill-tags span, .project-tags span { font-size: 11px; }
+  .tutorial-caption { font-size: 13px; }
+}
