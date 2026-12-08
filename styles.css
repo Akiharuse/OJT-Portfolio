@@ -41,10 +41,33 @@
 @media(max-width:850px){.kalika-feature-row{grid-template-columns:1fr}}
 
 
-/* Larger portrait photo, sized to match the reference portfolio */
-.profile-card{width:390px;padding:24px}
-.avatar{width:290px;height:380px;border-radius:14px;margin:25px auto 22px;box-shadow:0 0 0 8px rgba(126,164,255,.07),0 18px 48px rgba(0,0,0,.28);}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-.hero-visual{min-height:590px;height:auto}
-@media(max-width:850px){.hero-visual{min-height:560px;height:auto}}
-@media(max-width:620px){.hero-visual{min-height:500px;height:auto}.profile-card{transform:scale(.78);transform-origin:top center;margin-bottom:-100px}.avatar{width:290px;height:380px}}
+
+
+/* Reference-sized profile portrait: large, rectangular upper-body photo */
+.hero-visual { min-height: 610px; height: auto; }
+.hero-visual .profile-card { width: min(410px, 100%); padding: 24px; }
+.hero-visual .profile-card .avatar {
+  width: 300px;
+  height: 390px;
+  max-width: 100%;
+  margin: 24px auto 22px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px rgba(126,164,255,.07), 0 18px 48px rgba(0,0,0,.28);
+}
+.hero-visual .profile-card .avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+}
+@media (max-width: 850px) {
+  .hero-visual { min-height: 590px; height: auto; }
+}
+@media (max-width: 620px) {
+  .hero-visual { min-height: 550px; height: auto; }
+  .hero-visual .profile-card { width: min(410px, 100%); transform: none; margin-bottom: 0; }
+  .hero-visual .profile-card .avatar { width: min(300px, 100%); height: 390px; }
+}
