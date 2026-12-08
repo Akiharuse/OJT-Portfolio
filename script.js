@@ -55,3 +55,35 @@ window.addEventListener("scroll", () => {
   backToTop.classList.toggle("visible", window.scrollY > 500);
 }, { passive: true });
 backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+
+// Persistent light/dark theme preference
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = themeToggle?.querySelector(".theme-icon");
+const themeLabel = themeToggle?.querySelector(".theme-label");
+const themeMeta = document.querySelector("#theme-color-meta");
+function applyTheme(theme, save = false) {
+  document.documentElement.dataset.theme = theme;
+  const isLight = theme === "light";
+  if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
+  if (themeLabel) themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+  if (themeToggle) {
+    const label = isLight ? "Switch to dark mode" : "Switch to light mode";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+  }
+  if (themeMeta) themeMeta.setAttribute("content", isLight ? "#f5f7fb" : "#090d18");
+  if (save) {
+    try { localStorage.setItem("portfolio-theme", theme); } catch (error) { /* Storage may be unavailable. */ }
+  }
+}
+let savedTheme = "dark";
+try {
+  savedTheme = localStorage.getItem("portfolio-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+} catch (error) { /* Use dark mode when storage is unavailable. */ }
+applyTheme(savedTheme);
+themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(nextTheme, true);
+});

@@ -71,3 +71,60 @@
   .hero-visual .profile-card { width: min(410px, 100%); transform: none; margin-bottom: 0; }
   .hero-visual .profile-card .avatar { width: min(300px, 100%); height: 390px; }
 }
+
+
+/* Refined layout: give the portrait real visual weight without stretching other cards */
+.hero{grid-template-columns:1fr 1fr;gap:36px}
+.hero-visual{min-height:700px;height:auto}
+.hero-visual .profile-card{width:min(500px,100%);padding:26px}
+.hero-visual .profile-card .avatar{width:min(390px,100%);height:500px;max-width:100%;margin:24px auto 22px;border-radius:16px;overflow:hidden}
+.hero-visual .profile-card .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:16px}
+
+/* Keep the KalikaScan + video feature on one row, with RFID as a normal-sized card */
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px}
+.kalika-feature-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.kalika-feature-row>.project-card{height:auto}
+.tutorial-panel{align-self:start;justify-content:flex-start;padding:24px}
+.project-demo-link{display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:center;gap:12px;margin:20px 0 20px;padding:15px 20px;border:1px solid rgba(101,230,210,.35);border-radius:10px;background:rgba(101,230,210,.09);color:var(--cyan);font-size:15px;font-weight:700;line-height:1.4}
+.project-demo-link span{font-size:20px}
+.project-demo-link:hover{background:rgba(101,230,210,.16);color:var(--cyan);transform:translateY(-2px)}
+
+/* Theme control */
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--panel);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.theme-toggle:hover{border-color:var(--cyan)}
+.theme-icon{font-size:15px;color:var(--cyan);line-height:1}
+
+/* Light theme palette and component surfaces */
+:root[data-theme="light"]{--bg:#f5f7fb;--bg-soft:#edf1f7;--panel:rgba(255,255,255,.9);--text:#172033;--muted:#536078;--subtle:#718099;--line:rgba(47,65,96,.17);--cyan:#087f78;--blue:#5577d8;--purple:#8561cf}
+:root[data-theme="light"] body{background:var(--bg);color:var(--text)}
+:root[data-theme="light"] .site-header{background:rgba(245,247,251,.88);border-bottom-color:var(--line)}
+:root[data-theme="light"] .profile-card{background:linear-gradient(145deg,#fff,#eaf0f8);border-color:var(--line);box-shadow:0 24px 70px rgba(31,48,78,.14)}
+:root[data-theme="light"] .profile-meta strong,:root[data-theme="light"] .hero-role{color:#293750}
+:root[data-theme="light"] .floating-chip{background:rgba(255,255,255,.96);color:#34415a;box-shadow:0 12px 32px rgba(31,48,78,.12)}
+:root[data-theme="light"] .about-section,:root[data-theme="light"] .contact-section{background:linear-gradient(180deg,rgba(231,237,246,.5),rgba(245,247,251,.92),rgba(231,237,246,.5));border-color:var(--line)}
+:root[data-theme="light"] .skills-panel,:root[data-theme="light"] .project-card,:root[data-theme="light"] .tutorial-panel,:root[data-theme="light"] .contact-form,:root[data-theme="light"] .github-link{background:#fff;border-color:var(--line);box-shadow:0 12px 36px rgba(31,48,78,.06)}
+:root[data-theme="light"] .about-copy .lead,:root[data-theme="light"] .form-heading,:root[data-theme="light"] .contact-form label{color:#26344c}
+:root[data-theme="light"] .contact-form input,:root[data-theme="light"] .contact-form textarea{background:#f7f9fc;color:#172033;border-color:rgba(47,65,96,.2)}
+:root[data-theme="light"] .contact-form input::placeholder,:root[data-theme="light"] .contact-form textarea::placeholder{color:#8995a9}
+:root[data-theme="light"] .back-to-top{background:#fff;color:var(--cyan);box-shadow:0 8px 24px rgba(31,48,78,.12)}
+:root[data-theme="light"] .nav-links{background:rgba(245,247,251,.98)}
+:root[data-theme="light"] .muted-heading{color:#66758e}
+:root[data-theme="light"] .project-tags span,:root[data-theme="light"] .skill-tags span{background:#edf2f8;color:#42516a;border-color:rgba(47,65,96,.12)}
+:root[data-theme="light"] .project-demo-link{background:#e6f6f3;border-color:rgba(8,127,120,.25)}
+:root[data-theme="light"] .terminal-window{box-shadow:0 18px 50px rgba(31,48,78,.12)}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .hero-visual{min-height:680px;height:auto}
+  .hero-visual .profile-card{width:min(500px,100%)}
+  .kalika-feature-row{grid-template-columns:1fr}
+  .project-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .hero-visual{min-height:650px;height:auto}
+  .hero-visual .profile-card{width:min(460px,100%);transform:none;padding:20px}
+  .hero-visual .profile-card .avatar{width:min(350px,100%);height:440px}
+  .project-grid{grid-template-columns:1fr}
+  .kalika-feature-row{grid-column:1;grid-template-columns:1fr}
+  .theme-toggle{width:100%;justify-content:center}
+}

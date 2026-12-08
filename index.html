@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Edhel John L. Zamora — Information Systems student and aspiring web developer.">
-  <meta name="theme-color" content="#090d18">
+  <meta name="theme-color" content="#090d18" id="theme-color-meta">
+  <script>try{const savedTheme=localStorage.getItem("portfolio-theme");const initialTheme=savedTheme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=initialTheme;}catch(e){document.documentElement.dataset.theme="dark";}</script>
   <title>Edhel John L. Zamora | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +21,7 @@
       <a class="brand" href="#home" aria-label="Edhel Zamora home"><span class="brand-mark">EZ</span><span>Edhel Zamora<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="nav-links" id="nav-links">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#projects" class="nav-link">Projects</a>
