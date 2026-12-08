@@ -65,8 +65,8 @@ const themeMeta = document.querySelector("#theme-color-meta");
 function applyTheme(theme, save = false) {
   document.documentElement.dataset.theme = theme;
   const isLight = theme === "light";
-  if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
-  if (themeLabel) themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+  if (themeIcon) themeIcon.textContent = isLight ? "☀" : "☾";
+  if (themeLabel) themeLabel.textContent = isLight ? "Light mode" : "Dark mode";
   if (themeToggle) {
     const label = isLight ? "Switch to dark mode" : "Switch to light mode";
     themeToggle.setAttribute("aria-label", label);

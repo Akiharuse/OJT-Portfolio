@@ -128,3 +128,21 @@
   .kalika-feature-row{grid-column:1;grid-template-columns:1fr}
   .theme-toggle{width:100%;justify-content:center}
 }
+
+
+/* RFID prototype photo */
+.rfid-photo-art{position:relative;height:300px;min-height:260px;overflow:hidden;background:#111827;padding:0}
+.rfid-photo-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.rfid-photo-art::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,10,20,.45));pointer-events:none}
+.rfid-photo-art .art-index{z-index:1}
+:root[data-theme="light"] .rfid-photo-art{background:#e8edf4}
+@media(max-width:620px){.rfid-photo-art{height:260px}}
+
+
+/* RFID demonstration alongside its project card */
+.rfid-feature-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.rfid-feature-row>.project-card{height:auto}
+.gym-art{background:radial-gradient(circle at 50% 45%,rgba(101,230,210,.2),transparent 52%),linear-gradient(140deg,#182b3c,#101827);}
+.gym-art-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;width:145px;height:145px;border:1px solid rgba(101,230,210,.35);border-radius:50%;color:#eaf5ff;font:700 27px var(--display);letter-spacing:2px;box-shadow:0 0 50px rgba(101,230,210,.1)}
+.gym-art-mark span{color:var(--cyan);font-size:18px;letter-spacing:6px;margin-left:6px}
+@media(max-width:850px){.rfid-feature-row{grid-template-columns:1fr}}
